@@ -301,3 +301,46 @@ export function makeMutation(r: () => number, orf: string, type: Exclude<Mutatio
   }
   return null;
 }
+
+// ---------- nucleotides ----------
+
+/** What sits on each carbon of the sugar in a nucleotide. */
+export function carbonGroup(carbon: 1 | 2 | 3 | 4 | 5, kind: "DNA" | "RNA"): string {
+  switch (carbon) {
+    case 1: return "base";
+    case 2: return kind === "DNA" ? "H" : "OH";
+    case 3: return "OH";
+    case 4: return "ring carbon (bonded to the 5′ carbon)";
+    case 5: return "phosphate";
+  }
+}
+export const sugarName = (kind: "DNA" | "RNA") => (kind === "DNA" ? "deoxyribose" : "ribose");
+
+// ---------- replication ----------
+
+/** New DNA strand built on a template, position by position (A–T, G–C). */
+export const newStrand = (template: string) => complementDNA(template);
+/** RNA primer laid down by primase on a stretch of template, position by position. */
+export const primerFor = (template: string) => [...clean(template)].map(rnaFor).join("");
+
+// ---------- RNA processing ----------
+
+export interface Segment { kind: "exon" | "intron"; seq: string }
+
+/** Remove introns and join exons. `skipExons` lists exon numbers (0-based, counting exons only) left out by alternative splicing. */
+export function splice(segments: Segment[], skipExons: number[] = []): string {
+  let e = -1;
+  return segments.filter((s) => s.kind === "exon" && !skipExons.includes(++e)).map((s) => s.seq).join("");
+}
+
+/** A random 4-exon gene (as pre-mRNA) whose exons stay in frame, so skipping exon 3 still makes a protein. */
+export function randomGene(r: () => number) {
+  const utr5 = randomUTR(r, 4);
+  const cs = codons(randomORF(r, 7)); // AUG + 7 sense + stop = 9 codons
+  const utr3 = Array.from({ length: 3 }, () => pick(r, RNA_BASES)).join("");
+  const intron = () => "GU" + Array.from({ length: 4 }, () => pick(r, RNA_BASES)).join("") + "AG";
+  const exons = [utr5 + cs[0] + cs[1], cs[2] + cs[3], cs[4] + cs[5], cs[6] + cs[7] + cs[8] + utr3];
+  const segments: Segment[] = [];
+  exons.forEach((seq, i) => { segments.push({ kind: "exon", seq }); if (i < exons.length - 1) segments.push({ kind: "intron", seq: intron() }); });
+  return { segments, utr5, utr3, codingStart: utr5.length };
+}

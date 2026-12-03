@@ -17,13 +17,13 @@ npm run build    # make static files in dist/ (open with any web server)
 
 | # | Station | Status |
 |---|---------|--------|
-| 1 | Nucleotide builder | coming in phase 2 |
+| 1 | Nucleotide builder: assemble a nucleotide, number the sugar carbons, DNA → RNA swap, sort purines/pyrimidines | ready |
 | 2 | Double helix: pair bases, label 5′/3′ ends, Chargaff puzzles | ready |
-| 3 | Replication factory | coming in phase 2 |
+| 3 | Replication factory: find the origin, enzymes in order, leading strand, Okazaki fragments, primers, ligase, semiconservative daughters | ready |
 | 4 | Transcription: template strand, promoter, build mRNA, flip rounds | ready |
-| 5 | Splice shop | coming in phase 2 |
+| 5 | Splice shop: 5′ cap, poly-A tail, cut introns, UTRs, alternative splicing, nuclear pore | ready |
 | 6 | Ribosome: find AUG, tRNA anticodons, peptide bonds, release factor | ready |
-| 7 | Mutation lab | coming in phase 2 |
+| 7 | Mutation lab: THE CAT ATE THE RAT, make each mutation type, sickle-cell, name that mutation | ready |
 | 8 | Exam mode: timed or practice, mixed questions, weak-topic review | ready |
 
 Controls: drag bases, or tap a slot then a base, or press the A/T/G/C/U keys.

@@ -181,3 +181,33 @@ describe("random generators", () => {
     expect(B.randomDNA(B.rng(9), 12)).toBe(B.randomDNA(B.rng(9), 12));
   });
 });
+
+describe("phase 2 helpers", () => {
+  it("nucleotide carbons", () => {
+    expect(B.carbonGroup(1, "DNA")).toBe("base");
+    expect(B.carbonGroup(2, "DNA")).toBe("H");
+    expect(B.carbonGroup(2, "RNA")).toBe("OH");
+    expect(B.carbonGroup(3, "DNA")).toBe("OH");
+    expect(B.carbonGroup(5, "RNA")).toBe("phosphate");
+    expect(B.sugarName("DNA")).toBe("deoxyribose");
+  });
+  it("replication strands and primers", () => {
+    expect(B.newStrand("TACG")).toBe("ATGC");
+    expect(B.primerFor("TACG")).toBe("AUGC");
+  });
+  it("splicing", () => {
+    const segs: B.Segment[] = [{ kind: "exon", seq: "AUG" }, { kind: "intron", seq: "GUAAAG" }, { kind: "exon", seq: "GGG" }, { kind: "intron", seq: "GUCCAG" }, { kind: "exon", seq: "UAA" }];
+    expect(B.splice(segs)).toBe("AUGGGGUAA");
+    expect(B.splice(segs, [1])).toBe("AUGUAA");
+    const r = B.rng(11);
+    for (let i = 0; i < 200; i++) {
+      const g = B.randomGene(r);
+      const a = B.translate(B.splice(g.segments)), b = B.translate(B.splice(g.segments, [2]));
+      expect(a.start).toBe(g.codingStart);
+      expect(a.aminoAcids.length).toBe(9);
+      expect(b.aminoAcids.length).toBe(7);
+      expect(a.stopped && b.stopped).toBe(true);
+      expect(g.segments.filter((s) => s.kind === "intron").every((s) => s.seq.startsWith("GU") && s.seq.endsWith("AG"))).toBe(true);
+    }
+  });
+});

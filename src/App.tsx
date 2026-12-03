@@ -3,6 +3,10 @@ import LevelShell, { Stars, type LevelDef, type PlayApi } from "./components/Lev
 import { LEVEL_CHECKS } from "./content/questions";
 import DoubleHelix, { helixDef } from "./levels/DoubleHelix";
 import Exam from "./levels/Exam";
+import Mutation, { mutationDef } from "./levels/Mutation";
+import Nucleotide, { nucleotideDef } from "./levels/Nucleotide";
+import Replication, { replicationDef } from "./levels/Replication";
+import Splice, { spliceDef } from "./levels/Splice";
 import Ribosome, { ribosomeDef } from "./levels/Ribosome";
 import Transcription, { transcriptionDef } from "./levels/Transcription";
 import { dayStreak, resetProgress, setSound, useProgress, type LevelId } from "./store";
@@ -12,13 +16,13 @@ interface Station { id: LevelId; num: number; title: string; where: "Nucleus" | 
 
 // x/y = position on the cell map, in % of the map box
 export const STATIONS: Station[] = [
-  { id: "nucleotide", num: 1, title: "Nucleotide builder", where: "Nucleus", blurb: "Build DNA's building blocks", x: 25, y: 44 },
+  { id: "nucleotide", num: 1, title: "Nucleotide builder", where: "Nucleus", blurb: "Build DNA's building blocks", x: 25, y: 44, level: { def: nucleotideDef, Play: Nucleotide } },
   { id: "helix", num: 2, title: "Double helix", where: "Nucleus", blurb: "Pair bases, antiparallel strands", x: 31, y: 22, level: { def: helixDef, Play: DoubleHelix } },
-  { id: "replication", num: 3, title: "Replication factory", where: "Nucleus", blurb: "Copy DNA with enzymes", x: 49, y: 18 },
+  { id: "replication", num: 3, title: "Replication factory", where: "Nucleus", blurb: "Copy DNA with enzymes", x: 49, y: 18, level: { def: replicationDef, Play: Replication } },
   { id: "transcription", num: 4, title: "Transcription", where: "Nucleus", blurb: "DNA → mRNA", x: 41, y: 42, level: { def: transcriptionDef, Play: Transcription } },
-  { id: "splice", num: 5, title: "Splice shop", where: "Nucleus", blurb: "Cap, tail, cut introns", x: 52, y: 56 },
+  { id: "splice", num: 5, title: "Splice shop", where: "Nucleus", blurb: "Cap, tail, cut introns", x: 52, y: 56, level: { def: spliceDef, Play: Splice } },
   { id: "ribosome", num: 6, title: "Ribosome", where: "Cytoplasm", blurb: "mRNA → protein", x: 80, y: 46, level: { def: ribosomeDef, Play: Ribosome } },
-  { id: "mutation", num: 7, title: "Mutation lab", where: "Cytoplasm", blurb: "Silent, missense, nonsense, frameshift", x: 70, y: 78 },
+  { id: "mutation", num: 7, title: "Mutation lab", where: "Cytoplasm", blurb: "Silent, missense, nonsense, frameshift", x: 70, y: 78, level: { def: mutationDef, Play: Mutation } },
   { id: "exam", num: 8, title: "Exam mode", where: "Cytoplasm", blurb: "Timed mixed review", x: 40, y: 83 },
 ];
 
